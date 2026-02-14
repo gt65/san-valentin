@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@1,400&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>">
+
+    <title>Feliz San Valentín, Mi Amor</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            max-width: 100%;
+        }
+
+        :root {
+            --color-fondo-gradiente-1: #0b1120;
+            --color-fondo-gradiente-2: #1a2f4a;
+            --color-sobre-cuerpo: #ffdde1;
+            --color-sobre-solapa: #eeb7c2;
+            --color-sobre-solapa-superior: #fbe2e7;
+            --color-carta: #fce4e8;
+            --color-sello: #cf425c;
+            --color-sombra-fuerte: rgba(0, 0, 0, 0.5);
+            --color-sombra-suave: rgba(0, 0, 0, 0.3);
+            --color-texto: #330000;
+            --color-firma: #c91515;
+            --color-aura-1: rgba(255, 105, 180, 0.7);
+            --color-aura-2: rgba(255, 20, 147, 0.5);
+            --color-aura-3: rgba(255, 182, 193, 0.6);
+            --fuente-titulo: 'Great Vibes', cursive;
+            --fuente-fecha: 'Lora', serif;
+            --fuente-carta-titulo: 'Great Vibes', cursive;
+            --fuente-carta-cuerpo: 'Cormorant Garamond', serif;
+            --duracion-apertura: 1.7s;
+        }
+
+        /* --- PANTALLA DE CARGA --- */
+        #loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #0a0f1a; display: flex; justify-content: center; align-items: center;
+            flex-direction: column; z-index: 1000; transition: opacity 0.7s ease, visibility 0.7s ease;
+        }
+        #loader.hidden { opacity: 0; visibility: hidden; }
+        .loader-icon { 
+            font-size: 80px; 
+            color: #ffb6c1;
+            filter: drop-shadow(0 0 15px #ff69b4);
+            animation: loader-pulse 1.5s ease-in-out infinite;
+        }
+        @keyframes loader-pulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px #ff69b4); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 30px #ff1493); }
+        }
+        .progress-bar-container {
+            width: 250px; height: 15px; background-color: #1a1f2a;
+            border-radius: 10px; overflow: hidden; margin-top: 20px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.5), 0 0 10px rgba(255,105,180,0.3);
+        }
+        .progress-bar {
+            width: 0%; height: 100%; background: linear-gradient(90deg, #ffb6c1, #ff1493);
+            border-radius: 10px; transition: width 0.3s ease;
+            box-shadow: 0 0 15px #ff69b4;
+        }
+        #progress-percentage {
+            margin-top: 10px; font-family: 'Lora', serif;
+            font-size: 1rem; color: #ffb6c1;
+            text-shadow: 0 0 8px #ff1493;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at 30% 50%, var(--color-fondo-gradiente-1) 0%, var(--color-fondo-gradiente-2) 100%);
+            position: relative;
+            
+            /* --- BLOQUEO DE SELECCIÓN --- */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Efecto de estrellas */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(1px 1px at 10px 20px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 30px 80px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 60px 150px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 120px 40px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 200px 120px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 250px 200px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 320px 50px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 400px 180px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 480px 250px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 550px 90px, #fff, rgba(0,0,0,0));
+            background-size: 600px 300px;
+            background-repeat: repeat;
+            opacity: 0.5;
+            animation: twinkle 4s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            padding: 10px;
+            transform: translateY(-2vh);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: var(--fuente-titulo); 
+            font-size: clamp(2.2rem, 8vw, 4.5rem);
+            color: #ffd9e6; 
+            text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff1493, 2px 2px 5px #000;
+            text-align: center; 
+            margin: 0 0 30px 0;
+            padding: 0 10px;
+            line-height: 1.1;
+            max-width: 100%;
+            word-wrap: break-word;
+        }
+
+        .contenedor { 
+            perspective: 1500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            position: relative;
+        }
+
+        .envoltura-sobre {
+            position: relative; 
+            width: min(320px, 80vw); 
+            height: min(220px, 55vw);
+            cursor: pointer;
+            filter: drop-shadow(0px 20px 25px var(--color-sombra-fuerte));
+            animation: latido 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            max-width: 320px;
+            max-height: 220px;
+        }
+        
+        .envoltura-sobre.abierto, .envoltura-sobre.cerrando { animation: none; }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0px 20px 25px var(--color-sombra-fuerte)); }
+            50% { transform: scale(1.05); filter: drop-shadow(0px 25px 30px var(--color-sombra-fuerte)); }
+        }
+
+        .sobre {
+            position: absolute; width: 100%; height: 100%;
+            background-color: var(--color-sobre-cuerpo);
+            border-radius: 15px; 
+            box-shadow: inset 0 0 30px var(--color-sombra-suave);
+        }
+        
+        .sobre::before {
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            border-radius: 15px;
+            background: linear-gradient(225deg, var(--color-sobre-cuerpo) 50%, var(--color-sobre-solapa) 50%);
+            opacity: 0; 
+            transition: opacity 0.5s calc(var(--duracion-apertura) * 0.5) ease;
+        }
+        .envoltura-sobre.abierto .sobre::before { opacity: 1; }
+
+        .solapa {
+            position: absolute; 
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .solapa-superior {
+            top: 0; left: 0; width: 100%; height: 55%;
+            background-color: var(--color-sobre-solapa-superior);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-radius: 15px 15px 0 0; 
+            transform-origin: top; 
+            z-index: 6;
+        }
+        .solapa-izquierda {
+            top: 0; left: 0; width: 52%; height: 100%;
+            background-color: var(--color-sobre-solapa);
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+            border-radius: 15px 0 0 15px; 
+            transform-origin: left; 
+            z-index: 5; 
+            transition-delay: 0.35s;
+        }
+        .solapa-derecha {
+            top: 0; right: 0; width: 52%; height: 100%;
+            background-color: var(--color-sobre-solapa);
+            clip-path: polygon(100% 0, 0 50%, 100% 100%);
+            border-radius: 0 15px 15px 0; 
+            transform-origin: right; 
+            z-index: 5; 
+            transition-delay: 0.35s;
+        }
+
+        .corazon {
+            position: absolute; 
+            top: 50%; left: 50%; 
+            width: min(30px, 8vw); 
+            height: min(30px, 8vw);
+            background-color: var(--color-sello);
+            transform: translate(-50%, -70%) rotate(45deg); 
+            z-index: 10;
+            transition: transform 0.5s 0.2s ease-out, opacity 0.5s 0.2s ease-out;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        .corazon::before, .corazon::after {
+            content: ''; 
+            position: absolute; 
+            width: 100%; 
+            height: 100%;
+            background-color: inherit; 
+            border-radius: 50%;
+        }
+        .corazon::before { top: -50%; left: 0; } 
+        .corazon::after { top: 0; left: -50%; }
+
+        .corazon:hover, .corazon:active {
+            animation: temblor-corazon 0.4s linear infinite;
+        }
+
+        @keyframes temblor-corazon {
+            0% { transform: translate(-50%, -70%) rotate(45deg) scale(1.0); }
+            25% { transform: translate(-50%, -70%) rotate(42deg) scale(1.1); }
+            50% { transform: translate(-50%, -70%) rotate(45deg) scale(1.15); }
+            75% { transform: translate(-50%, -70%) rotate(48deg) scale(1.1); }
+            100% { transform: translate(-50%, -70%) rotate(45deg) scale(1.0); }
+        }
+
+        .envoltura-sobre.abierto .solapa-superior { transform: rotateX(180deg); z-index: 0; }
+        .envoltura-sobre.abierto .solapa-izquierda { transform: rotateY(180deg); transition-delay: 0.3s; z-index: 0; }
+        .envoltura-sobre.abierto .solapa-derecha { transform: rotateY(-180deg); transition-delay: 0.3s; z-index: 0; }
+        .envoltura-sobre.abierto .corazon { transform: translateY(-200px) scale(0.5); opacity: 0; animation: none; }
+
+        /* MODAL para la carta con efectos de aura en el perímetro */
+        .modal-carta {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+            pointer-events: none;
+            visibility: hidden;
+            padding: 10px;
+        }
+        
+        .modal-carta.visible {
+            visibility: visible;
+            pointer-events: auto;
+        }
+        
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.7) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-carta.visible .modal-overlay {
+            opacity: 1;
+        }
+        
+        /* Carta de un solo color */
+        .carta {
+            position: relative;
+            width: min(90vw, 320px);
+            height: min(80vh, 220px);
+            background: #fce4e8;  /* Color rosa claro uniforme */
+            border-radius: 15px; 
+            padding: 20px; 
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            transform: scale(0.8);
+            opacity: 0;
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.4),
+                0 0 0 1px rgba(255,182,193,0.5);
+        }
+        
+        /* Aura exterior - SOLO EN EL PERÍMETRO */
+        .carta::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            box-shadow: 
+                0 0 30px 15px var(--color-aura-1),
+                0 0 60px 30px var(--color-aura-2),
+                0 0 90px 45px var(--color-aura-3);
+            animation: aura-perimeter 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes aura-perimeter {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 30px 15px rgba(255,105,180,0.6),
+                    0 0 60px 30px rgba(255,20,147,0.4),
+                    0 0 90px 45px rgba(255,182,193,0.5);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 40px 20px rgba(255,105,180,0.8),
+                    0 0 80px 40px rgba(255,20,147,0.6),
+                    0 0 120px 60px rgba(255,182,193,0.7);
+            }
+        }
+        
+        .modal-carta.visible .carta {
+            transform: scale(1);
+            opacity: 1;
+            width: min(95vw, 800px);
+            height: min(90vh, 1000px);
+        }
+        
+        .modal-carta.visible .carta::before {
+            opacity: 1;
+        }
+
+        .contenido { 
+            color: var(--color-texto); 
+            width: 100%; 
+            height: 100%; 
+            overflow-y: auto;
+            padding: 0 15px 15px 0;
+            line-height: 1.6;
+            scrollbar-width: thin;
+            scrollbar-color: #ff69b4 #fce4e8;
+        }
+
+        .contenido::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .contenido::-webkit-scrollbar-track {
+            background: #fce4e8;
+            border-radius: 10px;
+        }
+        
+        .contenido::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff69b4, #ff1493);
+            border-radius: 10px;
+            border: 2px solid #fce4e8;
+        }
+        
+        .contenido .fecha { 
+            display: block; 
+            text-align: right; 
+            font-size: clamp(1rem, 4vw, 1.3rem); 
+            font-family: var(--fuente-fecha); 
+            font-style: italic; 
+            color: #b22222; 
+            margin-bottom: 20px; 
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px rgba(255,105,180,0.5);
+        }
+        
+        .contenido .saludo { 
+            font-size: clamp(2rem, 6vw, 3rem); 
+            font-family: var(--fuente-carta-titulo);
+            margin-bottom: 15px; 
+            font-weight: normal;
+            color: #c91515;
+            text-shadow: 2px 2px 4px rgba(255,192,203,0.5);
+        }
+        
+        .contenido .cuerpo { 
+            font-size: clamp(1.2rem, 4vw, 1.8rem); 
+            font-family: var(--fuente-carta-cuerpo);
+            font-weight: 500;
+            margin-bottom: 20px; 
+            color: #4a1a1a;
+        }
+        
+        .contenido .firma { 
+            font-size: clamp(2rem, 6vw, 3rem); 
+            font-family: var(--fuente-carta-titulo);
+            text-align: right; 
+            color: var(--color-firma); 
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(255,192,203,0.5);
+        }
+
+        .bloque-firma {
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            gap: min(20px, 3vw);
+            margin-top: 30px;
+            padding-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .imagen-recuerdo {
+            width: min(150px, 30vw); 
+            height: auto; 
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3), 0 0 0 2px #ffb6c1;
+            border: 2px solid white;
+            transition: all 0.3s ease;
+        }
+        
+        .imagen-recuerdo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 0 3px #ff69b4, 0 0 25px #ff1493;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                transform: translateY(-3vh);
+                padding: 5px;
+            }
+
+            h1 { 
+                font-size: 2.2rem;
+                margin-bottom: 20px;
+            }
+            
+            .bloque-firma {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .imagen-recuerdo {
+                order: 0;
+                width: min(120px, 40vw);
+            }
+            
+            .contenido .firma {
+                text-align: center;
+            }
+            
+            /* Ajustes de aura para móvil */
+            .carta::before {
+                top: -10px;
+                left: -10px;
+                right: -10px;
+                bottom: -10px;
+                box-shadow: 
+                    0 0 20px 10px var(--color-aura-1),
+                    0 0 40px 20px var(--color-aura-2),
+                    0 0 60px 30px var(--color-aura-3);
+            }
+            
+            @keyframes aura-perimeter-mobile {
+                0%, 100% { 
+                    box-shadow: 
+                        0 0 20px 10px rgba(255,105,180,0.6),
+                        0 0 40px 20px rgba(255,20,147,0.4),
+                        0 0 60px 30px rgba(255,182,193,0.5);
+                }
+                50% { 
+                    box-shadow: 
+                        0 0 25px 12px rgba(255,105,180,0.8),
+                        0 0 50px 25px rgba(255,20,147,0.6),
+                        0 0 75px 38px rgba(255,182,193,0.7);
+                }
+            }
+        }
+
+        /* Asegurar que no haya overflow horizontal */
+        html, body {
+            overflow-x: hidden;
+            position: relative;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-icon">💌</div>
+        <div class="progress-bar-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <div id="progress-percentage">0%</div>
+    </div>
+    
+    <!-- MODAL para la carta -->
+    <div class="modal-carta" id="modalCarta">
+        <div class="modal-overlay"></div>
+        <div class="carta">
+            <div class="contenido">
+                <span class="fecha">14 de Febrero - Día del Amor</span>
+                <p class="saludo">Mi amor, mi vida, mi todo,</p>
+                <p class="cuerpo">En esta fecha tan especial quiero decirte unas palabras.. Eres alguien increible, una mujer maravillosa. Eres aquella persona que me llena de paz y tranquilidad.</p>
+                <p class="cuerpo">Eres la persona que llego a mi vida sin pensarlo, sin avisar y que fue la mas linda coincidencia. Gracias por darle color a mis dias grises, gracias por quererme y por darme un espacio en tu corazoncito ❤️.</p>
+                <p class="cuerpo">Quiero que recuerdes que tu eres mi lugar seguro, ese lugar donde puedo ser yo mismo y ser feliz. Apesar de la distancia quiero hacerte sentir amada, querida y valorar tu amor cada dia del año</p>
+                <p class="cuerpo">Besitos y abrazos a distancia amor </p>
+                <p class="cuerpo">Te amo mi Elizabeth !!!❤️ y feliz San Valentin</p>
+                <div class="bloque-firma">
+                    <img src="https://drive.google.com/thumbnail?id=1SsZk-dSh2jGsS2kGgCqhZIgeD9ZUi_jM&sz=w1000" alt="Foto de recuerdo" class="imagen-recuerdo">
+                    <p class="firma">Con todo mi corazón,<br>Tu amor para siempre</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <main class="main-content">
+        <h1>Feliz San Valentín, Mi Amor</h1>
+
+        <div class="contenedor">
+            <div class="envoltura-sobre">
+                <div class="sobre"></div>
+                <div class="solapa solapa-superior"></div>
+                <div class="solapa solapa-derecha"></div>
+                <div class="solapa solapa-izquierda"></div>
+                <div class="corazon"></div>
+            </div>
+        </div>
+    </main>
+    
+    <audio id="sound" src="https://dl.dropboxusercontent.com/scl/fi/esct592hxwzjyf9a2egpc/Si-supieras-lo-que-siento-con-mirarte....mp3?rlkey=xqbaohnpyd7b3mejkvvdg6dlq&st=2vagx61x&dl=1" type="audio/mpeg" preload="auto"></audio>
+
+    <script>
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            const progressBar = document.getElementById('progress-bar');
+            const percentageText = document.getElementById('progress-percentage');
+            
+            const imageUrls = [
+                'https://drive.google.com/thumbnail?id=1uv9wOVYu8h8PbX4EDBPl4YUm0ZMYNOj1&sz=w1000',
+                'https://drive.google.com/thumbnail?id=1MD6SmwkJ_5hhSCON1E9oUV6CJqL2BTKb&sz=w1000',
+                'https://drive.google.com/thumbnail?id=1SsZk-dSh2jGsS2kGgCqhZIgeD9ZUi_jM&sz=w1000'
+            ];
+
+            let imagesLoaded = 0;
+            const totalImages = imageUrls.length;
+
+            if (totalImages === 0) {
+                startApp(); 
+                return;
+            }
+
+            const imageLoaded = () => {
+                imagesLoaded++;
+                let percent = Math.round((imagesLoaded / totalImages) * 100);
+                progressBar.style.width = percent + '%';
+                percentageText.textContent = percent + '%';
+                if (imagesLoaded === totalImages) setTimeout(startApp, 500);
+            };
+
+            imageUrls.forEach(url => {
+                const img = new Image();
+                img.onload = imageLoaded;
+                img.onerror = imageLoaded;
+                img.src = url;
+            });
+
+            function startApp() {
+                loader.classList.add('hidden');
+                loader.addEventListener('transitionend', initializeLetter, { once: true });
+            }
+        });
+
+        function initializeLetter() {
+            const envoltura = document.querySelector(".envoltura-sobre");
+            const modal = document.getElementById("modalCarta");
+            const sonido = document.getElementById("sound");
+            
+            let isAnimating = false;
+            let cartaAbierta = false;
+
+            function gestionarAnimacion(accion) {
+                if (isAnimating) return;
+                isAnimating = true;
+
+                if (accion === 'abrir') {
+                    // Abrir el sobre (animación visual)
+                    envoltura.classList.add('abierto');
+                    
+                    // Reproducir sonido
+                    sonido.play().catch(e => console.log("Audio bloqueado:", e));
+                    
+                    // Mostrar el modal después de un pequeño retraso
+                    setTimeout(() => {
+                        modal.classList.add('visible');
+                        cartaAbierta = true;
+                        isAnimating = false;
+                    }, 400);
+
+                } else if (accion === 'cerrar') {
+                    // Ocultar el modal inmediatamente
+                    modal.classList.remove('visible');
+                    
+                    // Pausar sonido
+                    if(sonido) {
+                      sonido.pause();
+                      sonido.currentTime = 0;
+                    }
+                    
+                    // Cerrar el sobre después de un pequeño retraso
+                    setTimeout(() => {
+                        envoltura.classList.remove('abierto');
+                        envoltura.classList.add('cerrando');
+                        
+                        // Restablecer completamente después de la animación
+                        setTimeout(() => {
+                            envoltura.classList.remove('cerrando');
+                            cartaAbierta = false;
+                            isAnimating = false;
+                        }, 700);
+                    }, 100);
+                }
+            }
+            
+            // Evento para abrir el sobre
+            document.addEventListener('click', (e) => {
+                if (isAnimating) return;
+                const clickEnSobre = e.target.closest('.envoltura-sobre');
+                
+                if (!cartaAbierta) {
+                    if (clickEnSobre && !clickEnSobre.classList.contains('abierto')) {
+                        gestionarAnimacion('abrir');
+                    }
+                }
+            });
+            
+            // Evento para cerrar haciendo clic en el overlay del modal
+            document.addEventListener('click', (e) => {
+                if (!cartaAbierta || isAnimating) return;
+                
+                // Cerrar si se hace clic en el overlay (fondo oscuro)
+                if (e.target.classList.contains('modal-overlay')) {
+                    gestionarAnimacion('cerrar');
+                }
+            });
+
+            // Prevenir scroll en el body cuando el modal está abierto
+            document.addEventListener('touchmove', (e) => {
+                if (cartaAbierta && !e.target.closest('.contenido')) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+        }
+    </script>
+</body>
+</html>
